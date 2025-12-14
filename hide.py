@@ -21,3 +21,15 @@ def grayscaleBMP(fileBytes):
         return False
     bpP=int.from_bytes(fileBytes[28:30], byteorder='little') #bpp specifies the color depth of the picture. int.from_bytes converts raw bytes to a number. 'little' because BMP files write multibyte numbers in little endian order which saves the least significant byte first
     return bpP==8 #8 bits=grayscale
+
+def hideText():
+    while True:
+        pictureName=input('Please enter the BMP file name').strip()
+        try:
+            with open(pictureName, 'rb') as O:
+                pictureBytes=bytearray(O.read())
+            break
+        except FileNotFoundError:
+            print('File is not found, please try again.')
+    if not bmpPic(pictureBytes):
+        print('Only BMP files allowed.')
