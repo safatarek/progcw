@@ -40,3 +40,23 @@ def hideText():
         if choice in ('1', '2'): #list of the options available. #'in' ensures that the number is inside the list.
             break #exit while loop if 1 or 2 is inputted
         print('Please only enter either 1 or 2.') #displays if the user inputs anything other than 1 or 2
+
+    if choice=='1':
+        while True:
+            text=input('Please enter the text:').strip()
+            if text !='':
+                break
+            print("Text can't be empty, please try again.")
+    else:
+        while True:
+            txtFile=input('Please enter the text file name (.txt):').strip()
+            try:
+                with open(txtFile, 'r', encoding='utf-8') as O:
+                    text=O.read().strip()
+                if text=='':
+                    print('File is empty, please try again.')
+                else:
+                    break
+            except FileNotFoundError:
+                print('File is not found, please try again')
+    
