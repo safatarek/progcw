@@ -60,3 +60,28 @@ def hideText():
             except FileNotFoundError:
                 print('File is not found, please try again')
     
+    text+='#END' #delimiter
+    textBits=TextToBits(text)
+
+    capacity=len(pictureBytes)-headerSize #checks how much space is in the image to conceal the data in minus the header
+    if len(textBits)>capacity:
+        print('Text is too long for the picture.')
+        return
+
+    tbitIndex=0 #starts from the first bit of the text
+    for startPixel in range (headerSize, len(pictureBytes), 3): #loop that goes from a pixel to another. 3 because a colored pixel has 3 bytes BGR, this makes it start from the first byte of the pixel and skips the header ebcause we cant change it
+        for bgrPos in range(3): #BGR position, we hide one bit in one  byte, this shows the code which byte we're in from the pixel
+            if tbitIndex>=len(textBits): #if the text bits are all done exit the loop
+                break
+            i=startPixel+bgrPos #calculates the index of the byte we want. 54+0,54+1,54+2 and so on
+            if i >=len(pictureBytes):
+                break
+            pictureBytes[i]=(pictureBytes[i] & 0b11111110)|textBits[tbitIndex] #tmain setganography part. the & (ANDed with the 0b11111110) is to change the last bit to zero, if its already zero it just outputs zero as well. 0b tells python that the number is binary. 0b11111110 keeps all the 7 bits the same and makes the last bit 0, the  the or operation inserts the secret bit. bitIndex ensures its the last bit.
+            tbitIndex+=1 #next bit in the secret text
+        if tbitIndex>=len(textBits): #if the whole text is hidden exit the loop
+            break
+
+    with open('encodedImage.bmp', 'wb') as O: #open the file and closes it when done, open just opens or creates a file. savves the net picture as encodedimage.bmp. wb stands for write binary, write because we're creating the file and binary because pictures are bytes so we need bianry
+        O.write(pictureBytes) #writes the whole pictures bytes to the file
+    print('Text hidden in encodedImage.bmp.')
+    
