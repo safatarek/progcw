@@ -23,13 +23,14 @@ def grayscaleBMP(fileBytes):
     return bpP==8 #8 bits=grayscale
 
 def hideText():
-    while True:
-        pictureName=input('Please enter the BMP file name').strip()
-        try:
-            with open(pictureName, 'rb') as O:
-                pictureBytes=bytearray(O.read())
-            break
-        except FileNotFoundError:
+    while True: #infinite loop that asks the user about the file name, if the user enters a wrong file it doesnt crash it just asks again
+        pictureName=input('Please enter the BMP file name').strip() #asks the user to input the files name. strip removes spaces from the beginning or the end of what the user wrote to avoid any fails
+        try: #error handling method. stops python from crashing right away if an error happens, it just goes to except if that happens
+            with open(pictureName, 'rb') as O: #'with' closes the files automatically when done even if an error happens. 'open' just opens the file. 'rb' means read binary, it reads raw bytes. 
+                pictureBytes=bytearray(O.read()) #bytearray changes bytes to be mutable and allows the code to edit the LSB. '.read' reads the full open file as raw bytes
+            break #exit while loop if the file opens successfully
+        except FileNotFoundError: #if the file is not found, an error message is displayed
             print('File is not found, please try again.')
-    if not bmpPic(pictureBytes):
+    if not bmpPic(pictureBytes): #calls the function, and an error message if the file is not BMP and stops the proccess
         print('Only BMP files allowed.')
+        return
