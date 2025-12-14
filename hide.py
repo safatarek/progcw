@@ -34,3 +34,9 @@ def hideText():
     if not bmpPic(pictureBytes): #calls the function, and an error message if the file is not BMP and stops the proccess, but asks again
         print('Only BMP files allowed.')
         return
+
+    while True: #asking the user what way they want to input the text
+        choice=input('Choose 1 to type a text or 2 to get it from a text file:').strip() #removes spaces from beginning and the end to avoid crashes
+        if choice in ('1', '2'): #list of the options available. #'in' ensures that the number is inside the list.
+            break #exit while loop if 1 or 2 is inputted
+        print('Please only enter either 1 or 2.') #displays if the user inputs anything other than 1 or 2
