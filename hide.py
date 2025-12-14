@@ -41,22 +41,22 @@ def hideText():
             break #exit while loop if 1 or 2 is inputted
         print('Please only enter either 1 or 2.') #displays if the user inputs anything other than 1 or 2
 
-    if choice=='1':
-        while True:
-            text=input('Please enter the text:').strip()
-            if text !='':
-                break
-            print("Text can't be empty, please try again.")
-    else:
-        while True:
-            txtFile=input('Please enter the text file name (.txt):').strip()
-            try:
-                with open(txtFile, 'r', encoding='utf-8') as O:
-                    text=O.read().strip()
-                if text=='':
-                    print('File is empty, please try again.')
+    if choice=='1': #this happens if the user chooses 1 to type to text manually
+        while True: #keeps asking the user until an actual text is inputted
+            text=input('Please enter the text:').strip() #gets text, removes extra spaces before or after
+            if text !='': #if the text isn't empty after .strip
+                break #exit loop
+            print("Text can't be empty, please try again.") #print this if the text is empty
+    else: #if user chose 2 to input a text file
+        while True: #keeps asking till an existing and a non empty file is inputted
+            txtFile=input('Please enter the text file name (.txt):').strip() #asks user for the text file, and removes spaces before and after
+            try: #error handling method
+                with open(txtFile, 'r', encoding='utf-8') as O: #opens the file, 'r' means read so it just reads and it is set to UTF-8 which is the  best thing to use because it includes multiple languages and has a more wide range of special characters (and emojis)
+                    text=O.read().strip() #reads and strips the file 
+                if text=='': #if the text in the file is empty
+                    print('File is empty, please try again.') #prints a message and asks again
                 else:
-                    break
+                    break #exit the loop if a non empty message is read
             except FileNotFoundError:
                 print('File is not found, please try again')
     
