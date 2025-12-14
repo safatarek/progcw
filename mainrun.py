@@ -13,5 +13,5 @@ def maincalling():
         else: #if the user inputs anything other than hide or reveal this prints out
             print('Please only type hide or eveal, try again.')
 
-if __name__=='__main__':
+if __name__=='__main__': #python built in to ensure this runs
     maincalling()
