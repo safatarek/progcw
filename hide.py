@@ -60,11 +60,11 @@ def hideText():
             except FileNotFoundError:
                 print('File is not found, please try again')
     
-    text+='#END' #delimiter
+    text+='#END' #delimiter, stops reading when it gets to this
     textBits=TextToBits(text)
 
     capacity=len(pictureBytes)-headerSize #checks how much space is in the image to conceal the data in minus the header
-    if len(textBits)>capacity:
+    if len(textBits)>capacity: #checks if bits are more than the bytes. capacity = number of bytes we can use because we hide 1 bit in 1 byte.
         print('Text is too long for the picture.')
         return
 
@@ -84,4 +84,3 @@ def hideText():
     with open('encodedImage.bmp', 'wb') as O: #open the file and closes it when done, open just opens or creates a file. savves the net picture as encodedimage.bmp. wb stands for write binary, write because we're creating the file and binary because pictures are bytes so we need bianry
         O.write(pictureBytes) #writes the whole pictures bytes to the file
     print('Text hidden in encodedImage.bmp.')
-    
