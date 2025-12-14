@@ -31,6 +31,6 @@ def hideText():
             break #exit while loop if the file opens successfully
         except FileNotFoundError: #if the file is not found, an error message is displayed
             print('File is not found, please try again.')
-    if not bmpPic(pictureBytes): #calls the function, and an error message if the file is not BMP and stops the proccess
+    if not bmpPic(pictureBytes): #calls the function, and an error message if the file is not BMP and stops the proccess, but asks again
         print('Only BMP files allowed.')
         return
